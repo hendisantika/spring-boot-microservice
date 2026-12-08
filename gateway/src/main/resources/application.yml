@@ -4,21 +4,27 @@ server:
 spring:
   application:
     name: gateway-server
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: uaa
+              uri: lb://auth-server
+              predicates:
+                - Path=/uaa/**
+              filters:
+                - StripPrefix=1
+            - id: account
+              uri: lb://account-service
+              predicates:
+                - Path=/account/**
+              filters:
+                - StripPrefix=1
 
 logging:
   level:
-    org.springframework.cloud.netflix.zuul: TRACE
-
-zuul:
-  routes:
-    uaa:
-      path: /uaa/**
-      sensitiveHeaders:
-      serviceId: auth-server
-    account:
-      path: /account/**
-      sensitiveHeaders:
-      serviceId: account-service
+    org.springframework.cloud.gateway: INFO
 
 eureka:
   instance:

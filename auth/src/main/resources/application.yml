@@ -4,19 +4,26 @@ server:
 spring:
   application:
     name: auth-server
+  security:
+    oauth2:
+      authorizationserver:
+        issuer: http://localhost:${server.port}
+        client:
+          acme:
+            registration:
+              client-id: acme
+              client-secret: "{noop}secret"
+              client-authentication-methods:
+                - client_secret_basic
+              authorization-grant-types:
+                - client_credentials
+              scopes:
+                - read
+                - write
 
 logging:
   level:
-    org.springframework.security: TRACE
-
-security:
-  user:
-    name: root
-    password: password
-  oauth2:
-    client:
-      client-id: acme
-      client-secret: secret
+    org.springframework.security: INFO
 
 eureka:
   instance:
